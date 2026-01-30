@@ -86,7 +86,7 @@ const PartnershipBaseSchema = {
       (v) => /^\p{Extended_Pictographic}$/u.test(v),
       '이모지 1개만 입력해 주세요.',
     ),
-  condition: z.string().min(1, '조건을 입력해 주세요.'),
+  condition: z.string().optional(),
   benefit: z.string().min(1, '혜택을 입력해 주세요.'),
 };
 
@@ -97,4 +97,4 @@ export const PartnershipCreateSchema = z.object({
 
 export const PartnershipUpdateSchema = z.object({
   ...PartnershipBaseSchema,
-});
+  });

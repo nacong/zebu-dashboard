@@ -136,38 +136,38 @@ export async function createPartnership(
   });
 
 
-  if (!validatedFields.success) {
-    const treeError = z.treeifyError(validatedFields.error);
+    if (!validatedFields.success) {
+      const treeError = z.treeifyError(validatedFields.error);
 
-    return {
-      errors: {
-        store_id: treeError.properties?.store_id?.errors,
-        emoji: treeError.properties?.emoji?.errors,
-        condition: treeError.properties?.condition?.errors,
-        benefit: treeError.properties?.benefit?.errors,
-      },
-      message: '입력값이 올바르지 않습니다.',
-    };
-  }
-
-  const { store_id, emoji, condition, benefit } = validatedFields.data;
-  
-  try {
-    const session = await auth();
-    if (!session?.user) {
-      return { message: '세션이 만료되었습니다.' };
+      return {
+        errors: {
+          store_id: treeError.properties?.store_id?.errors,
+          emoji: treeError.properties?.emoji?.errors,
+          condition: treeError.properties?.condition?.errors,
+          benefit: treeError.properties?.benefit?.errors,
+        },
+        message: '입력값이 올바르지 않습니다.',
+      };
     }
 
-    await sql`
-      INSERT INTO partnerships (college_id, store_id, emoji, condition, benefit)
-      VALUES (
-        ${session.user.id ?? ''},
-        ${store_id},
-        ${emoji},
-        ${condition},
-        ${benefit}
-      );
-    `;
+    const { store_id, emoji, condition = "", benefit } = validatedFields.data;
+    
+    try {
+      const session = await auth();
+      if (!session?.user) {
+        return { message: '세션이 만료되었습니다.' };
+      }
+
+      await sql`
+        INSERT INTO partnerships (college_id, store_id, emoji, condition, benefit)
+        VALUES (
+          ${session.user.id ?? ''},
+          ${store_id},
+          ${emoji},
+          ${condition},
+          ${benefit}
+        );
+      `;
   } catch (error) {
     console.error('Database Error:', error);
     return {
@@ -204,7 +204,7 @@ export async function updatePartnership(
     };
   }
 
-  const { emoji, condition, benefit } = validatedFields.data;
+  const { emoji, condition = "", benefit } = validatedFields.data;
 
   try {
     await sql`

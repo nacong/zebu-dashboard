@@ -20,7 +20,6 @@ export const CATEGORY_LIST = [
 export type User = {
   id: string;
   name: string;
-  image: string;
   code: string;
 };
 

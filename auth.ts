@@ -9,10 +9,10 @@ const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
 
 async function getUser(code: string): Promise<User | undefined> {
   try {
-    const user = await sql<User[]>`SELECT * FROM users WHERE code=${code}`;
+    const user = await sql<User[]>`SELECT id, name, code FROM users WHERE code=${code}`;
     return user[0];
   } catch (error) {
-    throw new Error('서버 오류.');
+    throw new Error(`서버 오류: ${error}`);
   }
 }
  
